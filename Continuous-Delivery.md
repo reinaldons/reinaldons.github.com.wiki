@@ -79,14 +79,9 @@ O texto _Git Commit Good Practice_ (https://wiki.openstack.org/wiki/GitCommitMes
 
 A regra principal é:
 
-  A mensagem de commit deve conter toda a informação necessária para um entendimento completo & revisão do patch para confirmação do que foi feito. Menos não é mais. Mais é mais.
+_A mensagem de commit deve conter toda a informação necessária para um entendimento completo & revisão do patch para confirmação do que foi feito. Menos não é mais. Mais é mais._
 
-_Commit messages - Good practices:_
-
-{{#widget:SlideShare
-|id=28339390
-|width=600
-}}
+[Commit messages - Good practices](http://www.slideshare.net/TarinGamberini/commit-messages-goodpractices)
 
 Importante também definir uma referencia externa para este commit. O número do Card no FogBugz/ScrumDo/Trello/Jira.
 
