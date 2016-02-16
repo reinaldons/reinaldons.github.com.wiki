@@ -1,64 +1,58 @@
+# Introdução
 
+Exemplo de um processo de deploy comum.
 
-= Introdução =
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/Pipeline_de_Deploy_-_04-2015.png" width="600">
 
-O pipeline de deploy da Titans não contem hoje um processo de deploy continuo. O unico feedback que a equipe de desenvolvimento recebe são os testes manuais feitos pela equipe de QA e POs em ambiente de UAT. 
+Os testes automatizados são escritos e executados pelos desenvolvedores. Estes testes são unitários e de integração. Não existem testes automatizados mantidos e desenvolvidos pela equipe de QA para a maioria dos sistemas. No momento existem alguns sistemas que usam cenários escritos para a ferramenta de BDD (Behavior-Driven Development) que ajudam a testar funcionalidades de maneira automatizada, mas estes cenários não recebem manutenção frequente e os desenvolvedores não usam estes cenários para desenvolver as funcionalidades, tornando ainda mais difícil a manutenção destes testes.
 
-[[File:Pipeline de Deploy - 04-2015.png|thumb|none|500px|Diagrama simplificado o pipeline atual de deploy em Abril de 2015]]
+# Pipeline de Deploy
 
-Os testes automatizados são escritos e executados pelos desenvolvedores. Estes testes são unitarios e de integração. Não existem testes automatizados mantidos e desenvolvidos pela equipe de QA para a maioria dos sistemas. No momento existem alguns sistemas que usam cenários escritos para a ferramenta de BDD (Behavior-Driven Development) que ajudam a testar funcionalidades de maneira automatizada, mas estes cenários não recebem manutenção frequente e os desenvolvedores não usam estes cenários para desenvolver as funcionalidades, tornando ainda mais difícil a manutenção destes testes.
+Em um processo de Continuous Delivery que realmente entrega as funcionalidades de forma continua e automatizada sem deixar na mão dos desenvolvedores todo o stress do deploy em vários ambientes e com maior controle do que esta indo para a produção. O diagrama a seguir mostra o fluxo proposto para melhorar o processo de entrega de uma funcionalidade e aproveitar melhor os profissionais envolvidos no desenvolvimento dos sistemas.
 
-
-= Pipeline de Deploy =
-
-A Titans Group precisa de um processo de Continuous Delivery que realmente entrega as funcionalidades de forma continua e automatizada sem deixar na mão dos desenvolvedores todo o stress do deploy em vários ambientes e com maior controle do que esta indo para a produção. O diagrama a seguir mostra o fluxo proposto para melhorar o processo de entrega de uma funcionalidade e aproveitar melhor os profissionais envolvidos no desenvolvimento dos sistemas.
-
-[[File:Proposta do novo Pipeline de Deploy - 04-2015.png|thumb|none|1000px|Proposta de novo Pipeline de Deploy desenvolvida em Abril de 2015]]
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/Proposta_do_novo_Pipeline_de_Deploy_-_04-2015.png" width="1000">
 
 Tarefas:
 
-*[Automated Tests] - Testes automatizados criado pelos desenvolvedores e QAs
-*[Doc Build] - Compilação das documentações das APIs
-*[Verify Tests] - Testes automatizados e manuais da equipe de QA ou qualquer outro profissional responsável por testar um ou mais itens
-*[System Integration Tests] - Testes que envolvem integração de um sistema com outras plataformas em ambiente de Verify ou Staging
-*[Manual Verification] - Verificação manual feita por QA, PO ou outro profissional com objetivo de validar uma versão para produção
+* [Automated Tests] - Testes automatizados criado pelos desenvolvedores e QAs
+* [Doc Build] - Compilação das documentações das APIs
+* [Verify Tests] - Testes automatizados e manuais da equipe de QA ou qualquer outro profissional responsável por testar um ou mais itens
+* [System Integration Tests] - Testes que envolvem integração de um sistema com outras plataformas em ambiente de Verify ou Staging
+* [Manual Verification] - Verificação manual feita por QA, PO ou outro profissional com objetivo de validar uma versão para produção
 
 Ambientes:
 
-*Dev - Equipe responsável pela geração de código e implementação de funcionalidades, tanto no backend como frontend
-*GitHub - Sistema de versionamento do código fonte
-*Jenkins - Sistema de Continuous Integration responsável por rodar testes automatizados e compilar documentações
-*UAT - Ambiente para testes de funcionalidades que&nbsp;envolvem QA ou PO
-*Staging - Ambiente para testes de validação de uma versão do sistema pronto para ser entregue para produção
-*PROD - Ambiente de produção
+* Dev - Equipe responsável pela geração de código e implementação de funcionalidades, tanto no backend como frontend
+* GitHub - Sistema de versionamento do código fonte
+* Jenkins - Sistema de Continuous Integration responsável por rodar testes automatizados e compilar documentações
+* UAT - Ambiente para testes de funcionalidades que&nbsp;envolvem QA ou PO
+* Staging - Ambiente para testes de validação de uma versão do sistema pronto para ser entregue para produção
+* PROD - Ambiente de produção
 
 
-= DevOps =
+# DevOps
 
-Atualmente usamos na Titans um conjunto de ferramentas para manter as configurações dos ambientes das aplicações. Usamos o Chef para manter as configurações das aplicações e o Console da AWS para manter as instancias das aplicações.
+Existe um conjunto de ferramentas para manter as configurações dos ambientes das aplicações. Um dos mais populares é o Chef para manter as configurações das aplicações e o Console da AWS para manter as instancias das aplicações.
 
-[[File:DevOps - Titans.png|thumb|none|800px|Pilha de soluções para os sistemas da Titans Group]]
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/DevOps_-_Titans.png" width="1000">
 
+# Ambientes
 
-= Ambientes =
-
-== Produção ==
+## Produção
 
 No geral, uma aplicação em produção da Titans na AWS segue a estrutura do gráfico a seguir. Este documento não discute ainda detalhes de como as aplicações devem funcionar em produção e quais serviços devem usar, e sim como replicar esta estrutura de produção nos outros ambientes destinados a testes e validações de funcionalidades e novas versões.
 
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/Production_Environment.png" width="600">
 
-[[File:Production Environment.png|thumb|none|300px|Ambiente de Produção]]
-
-== Staging ==
+## Staging
 
 Antes de uma nova versão chegar a produção, alguns testes são necessários em um ambiente mais próximo possível do ambiente de produção. Atualmente alguns sistemas da Titans tem o ambiente de '''verify''' que se assemelha ao seu funcionamento em produção. Alguns serviços de terceiros tem ambientes de '''staging''' ou '''dev''' para testes com integração.
 
 O ambiente de '''Staging''' serve como ultimo passo de validação para uma nova versão ir para a produção.
 
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/Staging_Environment.png" width="600">
 
-[[File:Staging Environment.png|thumb|none|300px|Ambiente de Staging]]
-
-== UAT ==
+## UAT
 
 Para validar a entrega de novas funcionalidades, correção de bugs e outras implementações, usamos o ambiente de '''UAT'''. Este ambiente não serve como validação de uma nova versão do sistema pelas constantes modificações feitas e por ser o primeiro passo para testes fora da maquina do desenvolvedor.
 
@@ -70,14 +64,14 @@ Para facilitar e deixar mais rápido o deploy, tanto da aplicação, quanto de t
 
 Para o ambiente de UAT podemos ter apenas 1 instancia para integrações e banco de dados sem precisar manter configurações do nginx, mysql, rabbitmq para cada aplicação replicado, e sistemas como '''TCM''' e '''SMS-GW''' portável para uso fácil e especializado.
 
-[[File:UAT Environment.png|thumb|none|300px|Ambiente de UAT]]
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/UAT_Environment.png" width="600">
 
 
-= Desenvolvimento =
+# Desenvolvimento
 
-== git ==
+## git
 
-== git commit ==
+### git commit
 
 As mensagens de commit são escrita em português na Titans. O time de desenvolvimento da Titans é composta apenas por brasileiros, fluentes e português, e seria uma complicação desnecessária exigir o uso de uma linguá em que apenas alguns membros tem fluência sem uma real necessidade.
 
@@ -96,7 +90,7 @@ A regra principal é:
 
 Importante também definir uma referencia externa para este commit. O número do Card no FogBugz/ScrumDo/Trello/Jira.
 
-== git-flow ==
+### git-flow
 
 A branch '''master''' é o código principal. Todo o código passou por '''code review''' e serve de base para toda nova feature.
 
@@ -108,29 +102,20 @@ Quando todos os testes necessários para validar esta branch estiverem OK. Esta 
 
 As branches normalmente não estão sincronizadas. Em um sprint a branch '''develop''' tem mais coisas pelo fato de ser o primeiro ponto de merge depois que o desenvolvimento de uma feature é concluído, a branch '''qa''' tem menos, apenas as que estão sendo testadas pelo time de QA, e na '''master''' apenas as branches que tem seu desenvolvimento completo e o código revisado, pronto para ir para produção.
 
-[[File:Creating a new Release.png|thumb|none|920px|Fluxo para criação de um novo release]]
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/Creating_a_new_Release.png" width="1000">
 
-== pull request ==
+## pull request
 
-== py.test ==
+_Need to be made!_
 
-'''T3 - py.test e os testes no projeto TLC''' - [[User:Cesar Canassa|Cesar Canassa]]
-
-{{#evt:
-service=youtube
-|id=https://www.youtube.com/watch?v=S6CtS7UkPSU
-}}
-
-
-= QA =
+# QA
 
 A responsabilidade do time de QA é acompanhar a definição dos critérios de aceite das estórias e da aceitação destes critérios depois da funcionalidade implementada ou do bug corrigido.
 
-[[File:QA Flow.png|thumb|none|600px|Fluxo de criação e desenvolvimento de funcionalidades na perspectiva da equipe de QA]]
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/QA_Flow.png" width="600">
 
-= Jenkins (CI) =
+# Jenkins (CI)
 
 O deploy em UAT é feito de forma automática depois de um build com sucesso feito pelo Jenkins. Esta build é configurada pela equipe que desenvolve o projeto e nesta build esta contido todos os passos necessários para validar uma versão nova em UAT. No momento não temos como ter múltiplas versões de um mesmo aplicativo em UAT, sendo de extrema importância a comunicação entre os desenvolvedores. 
 
-[[File:Git-push-Jenkins-trigger.png|thumb|none|350px|Fluxo de deploy em UAT]]
-
+<img src="https://raw.githubusercontent.com/wiki/reinaldons/reinaldons.github.com/images/Continuous-Delivery/Git-push-Jenkins-trigger.png" width="500">
